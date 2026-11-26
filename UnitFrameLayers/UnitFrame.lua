@@ -40,7 +40,9 @@ end
 end
 
 local function UnitFrameUtil_UpdateFillBarBase(frame, realbar, previousTexture, bar, amount, barOffsetXPercent)
-	if ( amount == 0 ) then
+
+	local _, maxValue = realbar:GetMinMaxValues();
+	if ( not amount or amount <= 0 or not maxValue or maxValue <= 0 ) then
 		bar:Hide();
 		if ( bar.overlay ) then
 			bar.overlay:Hide();
@@ -57,6 +59,9 @@ local function UnitFrameUtil_UpdateFillBarBase(frame, realbar, previousTexture, 
 	local totalWidth, totalHeight = realbar:GetSize();
 	local _, totalMax = realbar:GetMinMaxValues();
 	local barSize = (amount / totalMax) * totalWidth;
+
+	if ( barSize > totalWidth ) then barSize = totalWidth; end
+	if ( barSize < 1 ) then barSize = 1; end
 	bar:SetWidth(barSize);
 	bar:Show();
 
